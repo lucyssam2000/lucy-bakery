@@ -880,7 +880,7 @@ body.low-mode .teams-grid{padding-top: clamp(46px, 13vh, 140px);}
         <div class="menu-row">
           <span class="menu-label">시간</span>
           <div class="seg" data-group="time">
-            <button type="button" data-val="30">30초</button>
+            <button type="button" data-val="30" class="on">30초</button>
             <button type="button" data-val="60">1분</button>
             <button type="button" data-val="120">2분</button>
           </div>
@@ -925,7 +925,7 @@ body.low-mode .teams-grid{padding-top: clamp(46px, 13vh, 140px);}
         <span class="top-logo">🍰 따끈따끈 베이커리</span>
       </div>
       <div class="timer-wrap">
-        <div id="timerPill" class="timer-pill"><span class="timer-ico">⏰</span><span id="timerNum">1:00</span></div>
+        <div id="timerPill" class="timer-pill"><span class="timer-ico">⏰</span><span id="timerNum">0:30</span></div>
       </div>
       <div class="top-actions">
         <button id="lowBtn" class="top-btn" type="button" title="화면 높이 낮추기 (키 작은 친구용)" aria-label="화면 높이 낮추기" aria-pressed="false"><span class="lt-ico">📏</span><span class="lbl">낮춤</span></button>
@@ -1182,7 +1182,7 @@ const DIFFS = {
 
 const G = {
   running:false, paused:false, muted:false, low:false,
-  diffKey:'easy', duration:60, diff:DIFFS.easy,
+  diffKey:'easy', duration:30, diff:DIFFS.easy,
   names:[...DEFAULT_NAMES],
   remainMs:0, endAt:0, pauseRemain:0, raf:0,
   hurryShown:false, lastTickSec:null,
