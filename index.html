@@ -473,15 +473,21 @@ body.low-mode .teams-grid{padding-top: clamp(46px, 13vh, 140px);}
 .bar::before{ left: calc(-1 * clamp(8px,1.4vh,14px)); }
 .bar::after{ right: calc(-1 * clamp(8px,1.4vh,14px)); }
 .bar-shine{position:absolute; left:10%; right:10%; top:14%; height:24%; border-radius:999px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.8) 30%, rgba(255,255,255,.8) 70%, rgba(255,255,255,0)); opacity:.8;}
+/* 양손을 손잡이 가운데로 모아 배지 양옆에 나란히 — 두 손이 가운데를 함께 딱 잡은 모습 */
+.mitt-grip{
+  position:absolute; left:50%; top:0; height:100%; transform: translateX(-50%);
+  display:flex; align-items:center; justify-content:center; gap: clamp(2px, .5vw, 8px);
+  max-width:100%; pointer-events:none; z-index:4;
+}
 .mitt{
-  position:absolute; top:50%; height: 94%; aspect-ratio: 190 / 150;
-  transform: translateY(-50%); pointer-events:none;
+  position:relative; flex:none; height: 94%; aspect-ratio: 190 / 150;
+  pointer-events:none;
   transition: translate .1s ease, rotate .12s ease, scale .1s ease;
   will-change: transform;
 }
 .mitt svg{width:100%; height:100%; display:block;}
-.mitt.left{ left:2.5%; transform-origin: 62% 60%; }
-.mitt.right{ right:2.5%; transform-origin: 38% 60%; }
+.mitt.left{ transform-origin: 62% 60%; }
+.mitt.right{ transform-origin: 38% 60%; }
 .mitt.right svg{transform: scaleX(-1);}
 .mitt-ctrl[data-kind="idle"] .mitt.left{ animation: mittBob 2.1s ease-in-out infinite; }
 .mitt-ctrl[data-kind="idle"] .mitt.right{ animation: mittBob 2.1s ease-in-out .4s infinite; }
@@ -511,7 +517,7 @@ body.low-mode .teams-grid{padding-top: clamp(46px, 13vh, 140px);}
 .mitt-ctrl.pulled .mitt.right{ translate: 0 16%; rotate: 7deg; scale: .94; animation: none; }
 .mitt-ctrl.pulled .bar{ transform: translateY(calc(-50% + 30%)); transition: transform .45s cubic-bezier(.2,1.35,.4,1); animation: none; }
 .mitt-badge{
-  position:absolute; left:50%; top:50%; transform: translate(-50%,-50%); z-index:5;
+  position:relative; flex:none; z-index:5;
   display:inline-flex; align-items:center; gap: clamp(3px,.4vw,6px); white-space:nowrap;
   font-family:var(--jua); font-size: clamp(13px, 2.15vh, 21px); color:#6b3a0c; letter-spacing:.3px;
   padding: clamp(1px,.35vh,4px) clamp(10px,1.3vw,20px);
@@ -521,7 +527,7 @@ body.low-mode .teams-grid{padding-top: clamp(46px, 13vh, 140px);}
 }
 .mitt-badge .hb-ico{font-size:1.05em; line-height:1;}
 .mitt-ctrl[data-kind="idle"] .mitt-badge{ animation: badgeNudge 1.5s ease-in-out infinite; }
-@keyframes badgeNudge{ 0%,100%{ transform: translate(-50%,-50%) scale(1); } 50%{ transform: translate(-50%,-50%) scale(1.06); } }
+@keyframes badgeNudge{ 0%,100%{ transform: scale(1); } 50%{ transform: scale(1.06); } }
 .mitt-ctrl.holding .mitt-badge{ background: linear-gradient(180deg,#ffe9a8,#ffc24d); border-color:#fff0c0; }
 .mitt-ctrl.in-gold .mitt-badge{
   background: linear-gradient(180deg,#fffbd6,#ffd94a 55%,#ffb21f); border-color:#fffbe6; color:#7a3d00;
@@ -529,7 +535,7 @@ body.low-mode .teams-grid{padding-top: clamp(46px, 13vh, 140px);}
   box-shadow: 0 3px 0 #c28a12, 0 0 26px 8px rgba(255,220,90,.9);
   animation: badgeGold .24s ease-in-out infinite alternate;
 }
-@keyframes badgeGold{ from{ transform: translate(-50%,-50%) scale(1) rotate(-2deg); } to{ transform: translate(-50%,-50%) scale(1.1) rotate(2deg); } }
+@keyframes badgeGold{ from{ transform: scale(1) rotate(-2deg); } to{ transform: scale(1.1) rotate(2deg); } }
 .mitt-ctrl[data-kind="success"] .mitt-badge{ background: linear-gradient(180deg,#fff6b8,#ffd23f); border-color:#fffbe0; color:#7a4300; box-shadow: 0 3px 0 #c28a12, 0 0 22px 6px rgba(255,220,90,.85); }
 .mitt-ctrl[data-kind="early"] .mitt-badge{ background: linear-gradient(180deg,#e8f5ff,#b9dcf2); border-color:#f2fbff; color:#2c5a7c; box-shadow:0 3px 0 #7fa9c4, 0 4px 10px rgba(30,60,90,.25); }
 .mitt-ctrl[data-kind="burnt"] .mitt-badge{ background: linear-gradient(180deg,#d8c5b5,#a98a72); border-color:#f0e2d5; color:#3f2a1c; box-shadow:0 3px 0 #6d5240, 0 4px 10px rgba(40,20,5,.3); }
@@ -1246,6 +1252,66 @@ function sfxDing(){ [1319, 1568, 2093].forEach((f,i) => tone(f, 0.30, 'triangle'
 function sfxEarly(){ tone(330, 0.16, 'triangle', 0.10, 0, 235); tone(220, 0.20, 'sine', 0.08, 0.08, 150); }
 function sfxBurn(){ tone(520, 0.28, 'sawtooth', 0.055, 0, 170); tone(190, 0.30, 'square', 0.045, 0.04, 85); }
 function sfxTick(){ tone(1047, 0.08, 'square', 0.045); }
+/* 오븐 타이머 '째깍 째깍' — 누르고 굽는 동안 리드미컬하게 울리는 기계식 주방 타이머 소리 */
+let TICK_NOISE_BUF = null;
+function tickNoise(ac){
+  if (TICK_NOISE_BUF) return TICK_NOISE_BUF;
+  try {
+    const len = Math.floor(ac.sampleRate * 0.03);
+    const buf = ac.createBuffer(1, len, ac.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4);
+    TICK_NOISE_BUF = buf;
+  } catch(e){ TICK_NOISE_BUF = null; }
+  return TICK_NOISE_BUF;
+}
+function timerTickSound(accent, tock){
+  if (G.muted) return;
+  const ac = audio(); if (!ac) return;
+  const t = ac.currentTime;
+  try {
+    // 째깍의 맑은 울림(짧게 톡 떨어지는 소리) — 황금 구간에선 조금 더 높고 경쾌하게
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'triangle';
+    const f = accent ? (tock ? 1560 : 1980) : (tock ? 1120 : 1400);
+    o.frequency.setValueAtTime(f, t);
+    o.frequency.exponentialRampToValueAtTime(f * 0.62, t + 0.035);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(accent ? 0.07 : 0.05, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+    o.connect(g); g.connect(ac.destination);
+    o.start(t); o.stop(t + 0.08);
+    // '칵' 하는 기계식 클릭(짧은 밴드패스 노이즈)
+    const buf = tickNoise(ac);
+    if (buf){
+      const src = ac.createBufferSource(); src.buffer = buf;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass';
+      bp.frequency.value = tock ? 1650 : 2500; bp.Q.value = 1.8;
+      const ng = ac.createGain();
+      ng.gain.setValueAtTime(accent ? 0.075 : 0.055, t);
+      ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
+      src.connect(bp); bp.connect(ng); ng.connect(ac.destination);
+      src.start(t); src.stop(t + 0.04);
+    }
+  } catch(e){}
+}
+const TICK_MS = 480;
+function stopTickTimer(t){
+  if (!t) return;
+  if (t.tick && t.tick.id){ clearInterval(t.tick.id); }
+  t.tick = null;
+}
+function startTickTimer(t){
+  stopTickTimer(t);
+  t.tick = { id: null, n: 0 };
+  const fire = () => {
+    if (!t.tick) return;
+    timerTickSound(!!t.inGold, t.tick.n % 2 === 1);
+    t.tick.n += 1;
+  };
+  fire();
+  t.tick.id = setInterval(fire, TICK_MS);
+}
 function sfxStart(){ [660, 880, 1175].forEach((f,i) => tone(f, 0.22, 'triangle', 0.13, i * 0.1)); }
 function sfxFanfare(){ [523, 659, 784, 1047, 784, 1047, 1319].forEach((f,i) => tone(f, 0.4, 'triangle', 0.17, i * 0.15)); tone(1568, 0.9, 'triangle', 0.15, 0.95); }
 
@@ -1265,6 +1331,7 @@ function startHoldTone(t){
     o2.connect(g2); g2.connect(ac.destination); o2.start();
     t.tone = { o1, g1, o2, g2 };
   } catch(e){ t.tone = null; }
+  startTickTimer(t);
 }
 function updateHoldTone(t, p, inGold){
   if (!t.tone || !AC) return;
@@ -1275,7 +1342,9 @@ function updateHoldTone(t, p, inGold){
   } catch(e){}
 }
 function stopHoldTone(t){
-  if (!t || !t.tone) return;
+  if (!t) return;
+  stopTickTimer(t);
+  if (!t.tone) return;
   const { o1, g1, o2, g2 } = t.tone; t.tone = null;
   try {
     const now = AC ? AC.currentTime : 0;
@@ -1413,9 +1482,11 @@ function panelHTML(t){
     <div class="mitt-ctrl" role="button" tabindex="0" data-kind="idle" aria-label="오븐 장갑으로 손잡이 꾹 잡고 굽기">
       <div class="mitt-rail">
         <div class="bar"><span class="bar-shine"></span></div>
-        <div class="mitt left">${mittSVG(t.idx, 'L')}</div>
-        <div class="mitt right">${mittSVG(t.idx, 'R')}</div>
-        <div class="mitt-badge"><span class="hb-ico">🔥</span><span class="hb-txt">오븐에 굽기</span></div>
+        <div class="mitt-grip">
+          <div class="mitt left">${mittSVG(t.idx, 'L')}</div>
+          <div class="mitt-badge"><span class="hb-ico">🔥</span><span class="hb-txt">오븐에 굽기</span></div>
+          <div class="mitt right">${mittSVG(t.idx, 'R')}</div>
+        </div>
       </div>
       <div class="mitt-steam" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </div>
@@ -1429,7 +1500,7 @@ function buildTeams(){
   G.teams = [0,1].map(i => ({
     idx: i, name: names[i], mascot: i === 0 ? MASCOT.butter : MASCOT.pudding,
     done: 0, orderIdx: 0,
-    state: 'ready', p: 0, holdStart: 0, pointerId: null, inGold: false, goldChimed: false, tone: null,
+    state: 'ready', p: 0, holdStart: 0, pointerId: null, inGold: false, goldChimed: false, tone: null, tick: null,
     el: {}, timers: []
   }));
   teamsGrid.innerHTML = G.teams.map(t => `<article class="team-panel ${t.idx === 0 ? 't0' : 't1'}" id="panel${t.idx}" data-state="ready">${panelHTML(t)}</article>`).join('');
@@ -2087,7 +2158,8 @@ window.__bakery = {
       duration: G.duration, low: G.low, muted: G.muted, series: { wins: G.series.wins.slice(), breads: G.series.breads.slice(), draws: G.series.draws },
       bgmPaused: bgm.paused, bgmTime: +bgm.currentTime.toFixed(3),
       teams: G.teams.map(t => ({ name: t.name, state: t.state, p: +t.p.toFixed(3), done: t.done,
-        orderIdx: t.orderIdx, order: G.orderSeq[t.orderIdx] ? { ...G.orderSeq[t.orderIdx] } : null }))
+        orderIdx: t.orderIdx, order: G.orderSeq[t.orderIdx] ? { ...G.orderSeq[t.orderIdx] } : null,
+        tickOn: !!(t.tick && t.tick.id), tickN: t.tick ? t.tick.n : 0 }))
     };
   },
   forceEnd(){ endGame(); },
