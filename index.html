@@ -327,30 +327,21 @@ body.low-mode .teams-grid{padding-top: clamp(46px, 13vh, 140px);}
 .team-title .emblem{display:flex; flex:none;}
 .team-title .emblem svg{width: clamp(24px,3.5vh,40px); height:auto; display:block; filter: drop-shadow(0 2px 2px rgba(90,50,10,.25));}
 .tname{font-family:var(--jua); font-size: clamp(16px,2.4vh,27px); color:var(--accent); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width: 12em; text-shadow:0 1px 0 #fff;}
-.done-pill{flex:none; font-family:var(--jua); font-size: clamp(10px,1.55vh,15px); color:#6b4426; background:#fff6df; border:1.5px solid #e2c18b; border-radius:999px; padding: 1px clamp(6px,.6vw,10px); white-space:nowrap; box-shadow:0 1px 3px rgba(0,0,0,.1);}
-.done-pill b{color:#b65d12; font-weight:400; font-size:1.15em;}
-.done-pill.bump{animation: doneBump .5s cubic-bezier(.2,1.5,.4,1);}
+.bread-pill{
+  margin-left:auto; flex:none; display:inline-flex; align-items:center; gap:4px; white-space:nowrap;
+  font-family:var(--jua); font-size: clamp(14px,2.15vh,23px); color:#8a4a14;
+  background:#fffdf5; border:2px solid #e0b66b; border-radius:999px;
+  padding: 0 clamp(9px,.9vw,15px) 0 clamp(5px,.55vw,8px);
+  box-shadow: 0 3px 8px rgba(120,70,10,.18), inset 0 1px 0 #fff;
+}
+.bread-pill .bp-ico{font-size:.9em; line-height:1;}
+.bread-pill b{color:#c0650f; font-weight:400; font-size:1.22em;}
+.bread-pill.bump{animation: doneBump .5s cubic-bezier(.2,1.5,.4,1);}
 @keyframes doneBump{0%{transform:scale(1);}40%{transform:scale(1.22); background:#ffe08a;}100%{transform:scale(1);}}
 .win-badge{flex:none; display:inline-flex; align-items:center; gap:3px; font-family:var(--jua); font-size: clamp(10px,1.5vh,15px); color:#8a4a1a; background: linear-gradient(180deg,#fff8e4,#ffe4a4); border:1.5px solid #e0b66b; border-radius:999px; padding: 1px clamp(5px,.5vw,9px); white-space:nowrap; box-shadow: 0 2px 5px rgba(0,0,0,.1);}
 .win-badge b{font-weight:400; font-size:1.14em;}
 .win-badge.bump{animation: winBump .65s cubic-bezier(.2,1.5,.4,1);}
 @keyframes winBump{0%{transform:scale(1);}40%{transform:scale(1.3) rotate(-4deg); background:#ffe08a;}100%{transform:scale(1);}}
-.money-pill{
-  margin-left:auto; flex:none; display:flex; align-items:center; gap:4px; white-space:nowrap;
-  font-family:var(--jua); font-size: clamp(15px,2.3vh,25px); color:#c06a12;
-  background:#fffdf5; border:2px solid #e0b66b; border-radius:999px;
-  padding: 0 clamp(8px,.8vw,14px) 0 clamp(4px,.4vw,6px);
-  box-shadow: 0 3px 8px rgba(120,70,10,.18), inset 0 1px 0 #fff;
-}
-.money-pill .coin{
-  width: clamp(16px,2.2vh,24px); aspect-ratio:1; border-radius:50%; flex:none;
-  background: radial-gradient(circle at 35% 30%, #ffe58a, #f3b02c); border:1.5px solid #c98a22;
-  box-shadow: inset 0 0 0 2px rgba(255,250,220,.55);
-  display:grid; place-items:center; font-size:.5em; color:#8a5a1a;
-}
-.money-pill.bump{animation: moneyBump .5s ease-out;}
-@keyframes moneyBump{0%{transform:scale(1);}40%{transform:scale(1.14);}100%{transform:scale(1);}}
-
 .mid{flex:1; min-height:0; display:flex; gap: clamp(6px,.9vw,14px);}
 .order-card{
   flex:none; width: clamp(112px, 29%, 268px); min-height:0;
@@ -405,7 +396,18 @@ body.low-mode .teams-grid{padding-top: clamp(46px, 13vh, 140px);}
 .oven.in-gold{border-color:#d98a22;}
 .oven.in-gold .oven-window{border-color:#ffd84d; box-shadow: inset 0 6px 20px rgba(120,60,5,.35), inset 0 0 26px rgba(255,230,140,.85), 0 0 26px rgba(255,214,90,.95);}
 .oven.burnt .oven-glow{opacity:.06;}
-.oven.success .oven-window{border-color:#ffe98a; box-shadow: inset 0 0 28px rgba(255,240,170,.9), 0 0 34px rgba(255,214,90,1);}
+.oven.success .oven-window{border-color:#ffe98a; box-shadow: inset 0 0 28px rgba(255,240,170,.9), 0 0 34px rgba(255,214,90,1); animation: ovenDoorDrop .62s cubic-bezier(.25,1.25,.4,1) forwards;}
+@keyframes ovenDoorDrop{0%{transform:none;} 35%{transform: translateY(8px) scaleY(.95);} 60%{transform: translateY(1px) scaleY(1.02);} 100%{transform:none;}}
+.oven.success .oven-bread{animation: breadPop .72s cubic-bezier(.2,1.5,.4,1) forwards;}
+@keyframes breadPop{0%{transform:translateY(8%) scale(.9);} 45%{transform:translateY(-16%) scale(1.2) rotate(-4deg);} 75%{transform:translateY(-8%) scale(1.1) rotate(3deg);} 100%{transform:translateY(-4%) scale(1.08);}}
+.steam{position:absolute; inset:0; pointer-events:none; opacity:0; z-index:4;}
+.oven.success .steam{opacity:1;}
+.steam i{position:absolute; bottom:38%; width: clamp(18px,3vh,34px); aspect-ratio:1; border-radius:50%; background: radial-gradient(circle at 40% 38%, rgba(255,255,255,.95), rgba(255,240,200,.4) 66%, transparent 70%); opacity:0;}
+.oven.success .steam i{animation: steamUp .95s ease-out forwards;}
+.steam i:nth-child(1){left:24%; animation-delay:.02s;}
+.steam i:nth-child(2){left:46%; animation-delay:.12s;}
+.steam i:nth-child(3){left:68%; animation-delay:.06s;}
+@keyframes steamUp{0%{transform:translateY(10px) scale(.4); opacity:0;} 30%{opacity:.95;} 100%{transform:translateY(-70px) scale(1.6); opacity:0;}}
 .smoke{position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .2s; z-index:3;}
 .oven.burnt .smoke{opacity:1;}
 .smoke i{position:absolute; bottom:36%; left:50%; font-style:normal; font-size: clamp(18px,3.2vh,34px); opacity:0; animation: smokeUp 1.15s ease-out infinite;}
@@ -446,37 +448,99 @@ body.low-mode .teams-grid{padding-top: clamp(46px, 13vh, 140px);}
 .gauge.in-gold .g-fill{background: linear-gradient(0deg, rgba(255,224,102,.92), rgba(255,246,190,.6));}
 .gauge.in-gold .g-track{border-color:#e89b1a; box-shadow: inset 0 3px 8px rgba(160,90,10,.25), 0 0 16px rgba(255,205,70,.95);}
 
-.hold-btn{
-  flex:none; position:relative; z-index:2; width:100%; min-height: clamp(60px, 11.2vh, 110px);
-  display:flex; align-items:center; justify-content:center; gap: clamp(6px,.9vw,14px);
-  border-radius: clamp(16px,2.4vh,26px);
-  background: linear-gradient(180deg,#ffd15c 0%, #f6a52a 55%, #e8861a 100%);
-  border: 3px solid #fff3c4; color:#6b3a0c;
-  box-shadow: 0 6px 0 #b35f12, 0 10px 20px rgba(60,25,0,.38), inset 0 2px 0 rgba(255,255,255,.55);
-  font-family:var(--jua); font-size: clamp(19px, 3.4vh, 36px); letter-spacing:.5px;
+/* ---- 오븐 장갑 양손 손잡이 컨트롤 (꾹 잡고 굽기 → 황금 타이밍에 놓으면 문이 열리며 빵 꺼내기) ---- */
+.mitt-ctrl{
+  flex:none; position:relative; z-index:2; width:100%;
+  height: clamp(66px, 11.6vh, 112px);
   touch-action:none; cursor:pointer; user-select:none; -webkit-user-select:none;
-  transition: transform .07s, box-shadow .07s, background .12s;
-  white-space:nowrap;
+  outline:none;
 }
-.hold-btn .hb-ico{font-size:1.12em; line-height:1;}
-.hold-btn.holding{
-  transform: translateY(4px);
-  box-shadow: 0 2px 0 #b35f12, 0 4px 10px rgba(60,25,0,.3), inset 0 2px 8px rgba(120,60,0,.28);
-  background: linear-gradient(180deg,#ffc44d 0%, #f0981f 60%, #de7c12 100%);
+.mitt-ctrl:focus-visible{outline:3px solid #ffe08a; outline-offset:2px; border-radius:18px;}
+.mitt-rail{position:absolute; inset:0;}
+.bar{
+  position:absolute; left:2.5%; right:2.5%; top:50%; height: clamp(15px, 2.7vh, 27px);
+  transform: translateY(-50%); border-radius:999px; pointer-events:none;
+  background: linear-gradient(180deg,#fff6de 0%, #f6c987 26%, #d18d3c 58%, #9a5c22 100%);
+  box-shadow: 0 4px 0 rgba(110,60,15,.42), 0 7px 12px rgba(60,25,0,.35), inset 0 2px 0 rgba(255,255,255,.75);
+  transition: transform .1s ease, box-shadow .12s, background .12s;
 }
-.hold-btn.in-gold{
-  background: linear-gradient(180deg,#fff6b0 0%, #ffd84d 46%, #ffb020 100%);
-  border-color:#fffce4; color:#6a3c00;
-  animation: holdGold .26s ease-in-out infinite alternate;
+.bar::before, .bar::after{
+  content:""; position:absolute; top:50%; width: clamp(15px,2.6vh,26px); height: clamp(15px,2.6vh,26px); border-radius:50%;
+  transform: translateY(-50%);
+  background: radial-gradient(circle at 36% 30%, #fff3d4, #d68f3c 62%, #9a5c22 100%);
+  border: 2.5px solid #7c4316; box-shadow: 0 3px 4px rgba(70,30,0,.35);
 }
-@keyframes holdGold{
-  from{ box-shadow: 0 6px 0 #b35f12, 0 0 16px 4px rgba(255,220,90,.75), inset 0 2px 0 rgba(255,255,255,.6); }
-  to{ box-shadow: 0 6px 0 #b35f12, 0 0 38px 12px rgba(255,228,115,1), inset 0 2px 0 rgba(255,255,255,.95); }
+.bar::before{ left: calc(-1 * clamp(8px,1.4vh,14px)); }
+.bar::after{ right: calc(-1 * clamp(8px,1.4vh,14px)); }
+.bar-shine{position:absolute; left:10%; right:10%; top:14%; height:24%; border-radius:999px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.8) 30%, rgba(255,255,255,.8) 70%, rgba(255,255,255,0)); opacity:.8;}
+.mitt{
+  position:absolute; top:50%; height: 94%; aspect-ratio: 190 / 150;
+  transform: translateY(-50%); pointer-events:none;
+  transition: translate .1s ease, rotate .12s ease, scale .1s ease;
+  will-change: transform;
 }
-.hold-btn.holding.in-gold{ transform: translateY(4px); animation: holdGold .26s ease-in-out infinite alternate, none; }
-.hold-btn[data-kind="early"]{ background: linear-gradient(180deg,#d8ecfa,#a9d2ee); color:#2c5a7c; border-color:#f0fbff; box-shadow: 0 2px 0 #6b9ab9, 0 4px 10px rgba(30,60,90,.25); }
-.hold-btn[data-kind="burnt"]{ background: linear-gradient(180deg,#c9b3a3,#9a7b64); color:#3f2a1c; border-color:#efe0d2; box-shadow: 0 2px 0 #6d5240, 0 4px 10px rgba(40,20,5,.3); }
-.hold-btn[data-kind="success"]{ background: linear-gradient(180deg,#fff3a8,#ffd23f 50%,#f5a623); color:#7a4300; }
+.mitt svg{width:100%; height:100%; display:block;}
+.mitt.left{ left:2.5%; transform-origin: 62% 60%; }
+.mitt.right{ right:2.5%; transform-origin: 38% 60%; }
+.mitt.right svg{transform: scaleX(-1);}
+.mitt-ctrl[data-kind="idle"] .mitt.left{ animation: mittBob 2.1s ease-in-out infinite; }
+.mitt-ctrl[data-kind="idle"] .mitt.right{ animation: mittBob 2.1s ease-in-out .4s infinite; }
+@keyframes mittBob{ 0%,100%{ translate: 0 0; } 50%{ translate: 0 -2px; } }
+/* 꾹 잡는 중: 양손이 손잡이를 힘주어 누름 */
+.mitt-ctrl.holding .mitt{ scale: .93; }
+.mitt-ctrl.holding .mitt.left{ translate: 0 2px; rotate: 2.2deg; }
+.mitt-ctrl.holding .mitt.right{ translate: 0 2px; rotate: -2.2deg; }
+.mitt-ctrl.holding .bar{ transform: translateY(calc(-50% + 2px)); box-shadow: 0 2px 0 rgba(110,60,15,.45), 0 4px 8px rgba(60,25,0,.32), inset 0 2px 0 rgba(255,255,255,.65); }
+/* 황금 구간: 장갑·손잡이 황금빛 + 살짝 떨림 */
+.mitt-ctrl.in-gold .mitt svg{ filter: drop-shadow(0 0 5px rgba(255,228,120,.95)) drop-shadow(0 0 13px rgba(255,196,50,.9)) brightness(1.08); }
+.mitt-ctrl.in-gold .mitt.left{ animation: mittTrembleL .15s linear infinite; }
+.mitt-ctrl.in-gold .mitt.right{ animation: mittTrembleR .15s linear infinite; }
+@keyframes mittTrembleL{ 0%{ translate: 0 2px; rotate: 1.2deg; } 50%{ translate: -1px 0; rotate: 3.6deg; } 100%{ translate: 0 2px; rotate: 1.2deg; } }
+@keyframes mittTrembleR{ 0%{ translate: 0 2px; rotate: -1.2deg; } 50%{ translate: 1px 0; rotate: -3.6deg; } 100%{ translate: 0 2px; rotate: -1.2deg; } }
+.mitt-ctrl.in-gold .bar{
+  background: linear-gradient(180deg,#fffbe0 0%, #ffe680 28%, #ffc233 58%, #d48a10 100%);
+  animation: barGold .22s ease-in-out infinite alternate;
+}
+@keyframes barGold{
+  from{ box-shadow: 0 2px 0 rgba(150,90,5,.5), 0 0 12px 2px rgba(255,220,100,.7), inset 0 2px 0 rgba(255,255,255,.9); }
+  to{ box-shadow: 0 2px 0 rgba(150,90,5,.5), 0 0 30px 10px rgba(255,232,130,1), inset 0 2px 0 #fff; }
+}
+/* 성공: 양손이 손잡이를 아래로 당겨 오븐 문을 엶 */
+.mitt-ctrl.pulled .mitt{ transition: translate .5s cubic-bezier(.2,1.35,.4,1), rotate .5s cubic-bezier(.2,1.35,.4,1), scale .5s cubic-bezier(.2,1.35,.4,1); }
+.mitt-ctrl.pulled .mitt.left{ translate: 0 16%; rotate: -7deg; scale: .94; animation: none; }
+.mitt-ctrl.pulled .mitt.right{ translate: 0 16%; rotate: 7deg; scale: .94; animation: none; }
+.mitt-ctrl.pulled .bar{ transform: translateY(calc(-50% + 30%)); transition: transform .45s cubic-bezier(.2,1.35,.4,1); animation: none; }
+.mitt-badge{
+  position:absolute; left:50%; top:50%; transform: translate(-50%,-50%); z-index:5;
+  display:inline-flex; align-items:center; gap: clamp(3px,.4vw,6px); white-space:nowrap;
+  font-family:var(--jua); font-size: clamp(13px, 2.15vh, 21px); color:#6b3a0c; letter-spacing:.3px;
+  padding: clamp(1px,.35vh,4px) clamp(10px,1.3vw,20px);
+  background: linear-gradient(180deg,#fffdf4,#ffe9b8); border:2.5px solid #e0a445; border-radius:999px;
+  box-shadow: 0 3px 0 #b97a2a, 0 4px 10px rgba(60,25,0,.32);
+  pointer-events:none; transition: background .12s, color .12s, border-color .12s, box-shadow .12s;
+}
+.mitt-badge .hb-ico{font-size:1.05em; line-height:1;}
+.mitt-ctrl[data-kind="idle"] .mitt-badge{ animation: badgeNudge 1.5s ease-in-out infinite; }
+@keyframes badgeNudge{ 0%,100%{ transform: translate(-50%,-50%) scale(1); } 50%{ transform: translate(-50%,-50%) scale(1.06); } }
+.mitt-ctrl.holding .mitt-badge{ background: linear-gradient(180deg,#ffe9a8,#ffc24d); border-color:#fff0c0; }
+.mitt-ctrl.in-gold .mitt-badge{
+  background: linear-gradient(180deg,#fffbd6,#ffd94a 55%,#ffb21f); border-color:#fffbe6; color:#7a3d00;
+  font-size: clamp(15px, 2.55vh, 25px);
+  box-shadow: 0 3px 0 #c28a12, 0 0 26px 8px rgba(255,220,90,.9);
+  animation: badgeGold .24s ease-in-out infinite alternate;
+}
+@keyframes badgeGold{ from{ transform: translate(-50%,-50%) scale(1) rotate(-2deg); } to{ transform: translate(-50%,-50%) scale(1.1) rotate(2deg); } }
+.mitt-ctrl[data-kind="success"] .mitt-badge{ background: linear-gradient(180deg,#fff6b8,#ffd23f); border-color:#fffbe0; color:#7a4300; box-shadow: 0 3px 0 #c28a12, 0 0 22px 6px rgba(255,220,90,.85); }
+.mitt-ctrl[data-kind="early"] .mitt-badge{ background: linear-gradient(180deg,#e8f5ff,#b9dcf2); border-color:#f2fbff; color:#2c5a7c; box-shadow:0 3px 0 #7fa9c4, 0 4px 10px rgba(30,60,90,.25); }
+.mitt-ctrl[data-kind="burnt"] .mitt-badge{ background: linear-gradient(180deg,#d8c5b5,#a98a72); border-color:#f0e2d5; color:#3f2a1c; box-shadow:0 3px 0 #6d5240, 0 4px 10px rgba(40,20,5,.3); }
+.mitt-steam{position:absolute; inset:0; pointer-events:none; z-index:6; opacity:0;}
+.mitt-ctrl.pulled .mitt-steam{opacity:1;}
+.mitt-steam i{position:absolute; bottom:34%; width: clamp(14px,2.4vh,26px); aspect-ratio:1; border-radius:50%; background: radial-gradient(circle at 40% 38%, rgba(255,255,255,.95), rgba(255,240,200,.35) 68%, transparent 72%); animation: mittSteam .9s ease-out forwards;}
+.mitt-steam i:nth-child(1){left:28%; animation-delay:0s;}
+.mitt-steam i:nth-child(2){left:42%; animation-delay:.09s;}
+.mitt-steam i:nth-child(3){left:56%; animation-delay:.05s;}
+.mitt-steam i:nth-child(4){left:70%; animation-delay:.14s;}
+@keyframes mittSteam{0%{transform:translateY(10px) scale(.4); opacity:0;}30%{opacity:.95;}100%{transform:translateY(-46px) scale(1.5); opacity:0;}}
 
 .tray-bar{
   position:relative; z-index:3; flex:none; display:flex; align-items:center; gap:6px; min-height: clamp(22px,3.2vh,34px); overflow:hidden;
@@ -486,6 +550,8 @@ body.low-mode .teams-grid{padding-top: clamp(46px, 13vh, 140px);}
   box-shadow: inset 0 1px 0 #fff, 0 2px 5px rgba(120,80,30,.12);
 }
 .tray-lbl{white-space:nowrap; flex:none;}
+.tray-total{flex:none; white-space:nowrap; font-family:var(--jua); color:#8a4a14; margin-left:2px;}
+.tray-total b{font-weight:400; font-size:1.18em; color:#c0650f;}
 .tray-items{flex:1; min-width:0; height:100%; display:flex; gap:4px; align-items:center; justify-content:flex-end; overflow:hidden;}
 .tray-item{
   flex:none; width: clamp(19px,2.8vh,30px); aspect-ratio:1; background:#fffaf0;
@@ -612,8 +678,8 @@ body.low-mode .teams-grid{padding-top: clamp(46px, 13vh, 140px);}
 .remblem{display:flex;}
 .remblem svg{width: clamp(30px,4.8vh,52px); height:auto; display:block;}
 .rname{font-family:var(--jua); font-size: clamp(14px,2.2vh,24px); color:var(--accent); margin-top:1px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-.rmoney{font-family:var(--jua); font-size: clamp(22px,4.2vh,42px); color:#e07a16; line-height:1.1;}
-.rmoney span{font-size:.55em; margin-left:2px;}
+.rbreads{font-family:var(--jua); font-size: clamp(22px,4.2vh,42px); color:#e07a16; line-height:1.1;}
+.rbreads b{font-weight:400; font-size:1.12em; margin-right:1px;}
 .rcount{font-family:var(--jua); font-size: clamp(11px,1.65vh,16px); color:#7a4a24;}
 .rcount b{color:var(--accent); font-weight:400; font-size:1.2em;}
 .result-actions{display:flex; justify-content:center; gap: clamp(8px,1.4vw,18px); margin-top: clamp(8px,1.4vh,14px); flex-wrap:wrap;}
@@ -624,7 +690,7 @@ body.low-mode .teams-grid{padding-top: clamp(46px, 13vh, 140px);}
 @media (max-height: 760px) and (min-width: 861px){
   .sign h1{font-size: clamp(22px,4.8vh,40px);}
   .hero-chef{height: clamp(112px,21vh,180px);}
-  .hold-btn{min-height: clamp(56px,10.5vh,88px);}
+  .mitt-ctrl{height: clamp(56px,10.5vh,88px);}
 }
 
 /* ============ 휴대폰 ============ */
@@ -696,10 +762,8 @@ body.low-mode .teams-grid{padding-top: clamp(46px, 13vh, 140px);}
   .team-title{gap:3px;}
   .team-title .emblem svg{width:17px;}
   .tname{font-size:15px; max-width: 34vw;}
-  .done-pill{font-size:9.5px; padding:0 5px; border-width:1px;}
+  .bread-pill{font-size:12.5px; padding:0 6px 0 4px; gap:2px; border-width:1.5px;}
   .win-badge{font-size:9.5px; padding:0 5px; border-width:1px;}
-  .money-pill{font-size:15px; padding:0 7px 0 3px; gap:2px; border-width:1.5px;}
-  .money-pill .coin{width:14px; border-width:1px;}
   .mid{gap:4px;}
   .order-card{width: 78px; border-width:1.5px; border-radius:10px; padding:3px 3px;}
   .order-head{font-size:9px; padding:0 5px; gap:2px;}
@@ -715,7 +779,9 @@ body.low-mode .teams-grid{padding-top: clamp(46px, 13vh, 140px);}
   .g-track{border-width:2px;}
   .g-star{font-size:10px;}
   .g-mark{left:-10%; right:-10%; height:3.5px; box-shadow: 0 0 6px 1px rgba(255,220,120,.95), 0 0 0 1.5px #e8a33d;}
-  .hold-btn{min-height: 58px; border-radius:15px; border-width:2.5px; font-size:19px; box-shadow:0 4px 0 #b35f12, 0 6px 12px rgba(60,25,0,.34), inset 0 2px 0 rgba(255,255,255,.55);}
+  .mitt-ctrl{height: 62px;}
+  .mitt-badge{font-size:12px; padding:1px 8px; border-width:2px; box-shadow:0 2px 0 #b97a2a, 0 3px 7px rgba(60,25,0,.3);}
+  .mitt-ctrl.in-gold .mitt-badge{font-size:14px;}
   .tray-bar{min-height:22px; padding:0 6px; font-size:10.5px; border-width:1.5px; border-radius:8px;}
   .tray-item{width:17px; border-width:1px; border-radius:5px;}
   .tray-items{gap:2px;}
@@ -736,7 +802,7 @@ body.low-mode .teams-grid{padding-top: clamp(46px, 13vh, 140px);}
   .rcard{padding:10px 4px 8px; border-width:2px; border-radius:16px;}
   .remblem svg{width:34px;}
   .rname{font-size:15px;}
-  .rmoney{font-size:26px;}
+  .rbreads{font-size:24px;}
   .rcount{font-size:11px;}
   .result-actions{gap:8px; margin-top:10px;}
   .big-btn{font-size:18px; min-width:0; flex:1; padding:8px 10px; border-width:2px;}
@@ -751,7 +817,8 @@ body.low-mode .teams-grid{padding-top: clamp(46px, 13vh, 140px);}
 @media (max-height: 500px) and (orientation: landscape) and (max-width: 900px){
   .teams-grid{grid-template-columns:1fr 1fr; grid-template-rows:1fr; gap:8px;}
   body.low-mode .teams-grid{padding-top: 8px;}
-  .hold-btn{min-height:46px; font-size:17px;}
+  .mitt-ctrl{height:48px;}
+  .mitt-badge{font-size:11.5px;}
   .panel-head{height:17px;}
   .order-card{width:66px;}
   .game-top{min-height:26px;}
@@ -786,12 +853,12 @@ body.low-mode .teams-grid{padding-top: clamp(46px, 13vh, 140px);}
           <div class="shop-window"><div class="window-breads" id="windowBreads" aria-hidden="true"></div></div>
         </div>
       </header>
-      <p class="hero-sub">👆 꾹~ 누르고 있다가 <b>✨황금색✨</b>이 되면 손을 떼요!</p>
+      <p class="hero-sub">🧤 꾹~ 잡고 굽다가 <b>✨황금색✨</b>이 되면 손을 떼요!</p>
 
       <div class="tips" aria-hidden="true">
-        <span class="tip">👆 꾹~ 누르고 있기</span>
-        <span class="tip">✨ 황금색이 되면 손 떼기</span>
-        <span class="tip">🥐 노릇노릇 완성 <b>+1,000원</b></span>
+        <span class="tip">🧤 장갑으로 손잡이 꾹~ 잡기</span>
+        <span class="tip">✨ 황금색이 되면 지금 꺼내기!</span>
+        <span class="tip">🥐 노릇노릇 완성! 빵 <b>+1개</b></span>
         <span class="tip">💨 너무 오래 구우면 타요!</span>
       </div>
 
@@ -837,7 +904,7 @@ body.low-mode .teams-grid{padding-top: clamp(46px, 13vh, 140px);}
         </div>
       </div>
 
-      <button id="startBtn" class="start-btn" type="button"><span class="sb-ico">🧁</span> 빵집 열기!</button>
+      <button id="startBtn" class="start-btn" type="button"><span class="sb-ico">🔥</span> 오븐에 굽기 시작!</button>
     </div>
   </section>
 
@@ -908,7 +975,7 @@ body.low-mode .teams-grid{padding-top: clamp(46px, 13vh, 140px);}
       <div class="result-top">
         <div class="result-chef"><img src="assets/chef-lucy-bakery.webp" alt="꼬마 요리사 전루시"></div>
         <div class="result-headline">
-          <p class="result-kicker">🍞 오늘의 영업 끝! 따끈따끈 베이커리</p>
+          <p class="result-kicker">🍞 오늘 구운 빵 · 따끈따끈 베이커리</p>
           <h2 id="winnerTitle">버터네 빵집 승리!</h2>
         </div>
         <div class="result-trophy" id="resultTrophy" aria-hidden="true"></div>
@@ -1040,8 +1107,6 @@ var ART = {
     '<circle cx="50" cy="52" r="36" fill="#a8d97c"/>' +
     '<g fill="none" stroke="#7fb84f" stroke-width="3.5"><path d="M34 22 Q27 52 34 82M50 17 V87M66 22 Q73 52 66 82"/><path d="M20 38 Q50 30 80 38M17 55 Q50 47 83 55M22 71 Q50 64 78 71"/></g>' + face(50, 54, 0.95))
 };
-var COIN = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="#ffd23f" stroke="#e08e00" stroke-width="6"/><circle cx="50" cy="50" r="30" fill="#ffe066" stroke="#e08e00" stroke-width="3.5"/><text x="50" y="66" text-anchor="middle" font-size="42" font-family="Jua,sans-serif" fill="#b96f00">원</text></svg>';
-
 var MASCOT = {
   butter: '<svg class="mascot" viewBox="0 0 100 100" aria-hidden="true"><g ' + OL + '>' +
     '<path d="M14 20 l2.2 5.4 5.4 2.2-5.4 2.2L14 35.2l-2.2-5.4-5.4-2.2 5.4-2.2Z" fill="#ffb703" stroke="none"/>' +
@@ -1101,7 +1166,6 @@ const BAKES = ITEMS.filter(it => it.id !== 'milk' && it.id !== 'juice');
    ============================================================ */
 const LS = { muted:'bakery-muted', names:'bakery-names', diff:'bakery-diff', time:'bakery-time', low:'bakery-low' };
 const DEFAULT_NAMES = ['버터네 빵집', '푸딩네 빵집'];
-const REWARD = 1000;
 
 // 홀드 앤 릴리즈: rise(게이지가 0→100%까지 차는 시간 ms), half(황금 구간 폭의 절반)
 const DIFFS = {
@@ -1117,7 +1181,7 @@ const G = {
   remainMs:0, endAt:0, pauseRemain:0, raf:0,
   hurryShown:false, lastTickSec:null,
   teams:[], orderSeq:[], timers:[], lastWinner:-1,
-  series:{ wins:[0,0], draws:0 }
+  series:{ wins:[0,0], breads:[0,0], draws:0 }
 };
 
 try { G.muted = localStorage.getItem(LS.muted) === '1'; } catch(e){}
@@ -1262,13 +1326,62 @@ function orderOf(t){ return makeOrder(t.orderIdx); }
 /* ============================================================
    팀 패널 만들기
    ============================================================ */
+/* ============================================================
+   오븐 장갑 아트 — 체크(깅엄) 주방 미트 (팀0: 빨강 체크 / 팀1: 초록 체크)
+   ============================================================ */
+const MITT_THEME = [
+  { base:'#fff5f0', ink:'#e2405a', shade:'#9f2138', trim:'#e2405a', heart:'#fffaf2', heartInk:'#c42d49' },
+  { base:'#f4fbf2', ink:'#2f9e63', shade:'#1a6b40', trim:'#2f9e63', heart:'#fffaf2', heartInk:'#1f7b4c' }
+];
+function mittSVG(idx, side){
+  const c = MITT_THEME[idx] || MITT_THEME[0];
+  const g = 'gm' + idx + side, sh = 'ms' + idx + side, cl = 'mc' + idx + side;
+  const body = 'M52 40 C80 30 122 30 150 40 C172 48 180 66 178 84 C175 108 152 124 120 124 C94 124 68 122 52 118 Z';
+  const thumb = 'M60 46 C52 22 78 6 96 16 C110 24 108 42 94 48 Z';
+  return `<svg class="mitt-svg" viewBox="0 0 190 150" aria-hidden="true">
+    <defs>
+      <pattern id="${g}" width="16" height="16" patternUnits="userSpaceOnUse">
+        <rect width="16" height="16" fill="${c.base}"/>
+        <rect width="8" height="16" fill="${c.ink}" opacity=".5"/>
+        <rect width="16" height="8" fill="${c.ink}" opacity=".5"/>
+      </pattern>
+      <linearGradient id="${sh}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
+        <stop offset=".42" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset="1" stop-color="${c.shade}" stop-opacity=".34"/>
+      </linearGradient>
+      <clipPath id="${cl}"><path d="${body}"/></clipPath>
+    </defs>
+    <!-- 엄지 -->
+    <path d="${thumb}" fill="url(#${g})" stroke="#6b3f1d" stroke-width="5" stroke-linejoin="round"/>
+    <path d="${thumb}" fill="#ffffff" opacity=".2"/>
+    <!-- 몸통 -->
+    <path d="${body}" fill="url(#${g})"/>
+    <g clip-path="url(#${cl})">
+      <rect x="48" y="24" width="136" height="104" fill="url(#${sh})"/>
+      <ellipse cx="118" cy="56" rx="44" ry="13" fill="#fff" opacity=".4" transform="rotate(-7 118 56)"/>
+      <path d="M74 34 C72 66 74 98 76 126" fill="none" stroke="${c.shade}" stroke-width="2.6" stroke-dasharray="2 7" stroke-linecap="round" opacity=".5"/>
+      <path d="M134 34 C136 66 134 98 132 126" fill="none" stroke="${c.shade}" stroke-width="2.6" stroke-dasharray="2 7" stroke-linecap="round" opacity=".5"/>
+    </g>
+    <path d="${body}" fill="none" stroke="#6b3f1d" stroke-width="5" stroke-linejoin="round"/>
+    <!-- 손가락 감김 주름 -->
+    <path d="M152 50 C144 66 144 94 154 110" fill="none" stroke="${c.shade}" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+    <path d="M166 62 C160 74 160 90 167 102" fill="none" stroke="${c.shade}" stroke-width="4" stroke-linecap="round" opacity=".4"/>
+    <!-- 하트 자수 패치 -->
+    <path d="M116 70 c-6-8-18-4-18 5 c0 9 12 15 18 21 c6-6 18-12 18-21 c0-9-12-13-18-5Z" fill="${c.heart}" stroke="${c.heartInk}" stroke-width="3.4" stroke-linejoin="round"/>
+    <!-- 손목 커프스 -->
+    <rect x="8" y="28" width="48" height="96" rx="16" fill="#fffaf0" stroke="#6b3f1d" stroke-width="5"/>
+    <rect x="23" y="30.5" width="12" height="91" fill="${c.trim}" stroke="#6b3f1d" stroke-width="3.6"/>
+    <path d="M12 38 H18 M12 54 H18 M12 70 H18 M12 86 H18 M12 102 H18 M12 118 H18" stroke="#e0a86a" stroke-width="3.4" stroke-linecap="round" opacity=".85"/>
+  </svg>`;
+}
+
 function panelHTML(t){
   return `
     <div class="panel-head">
       <div class="team-title"><span class="emblem">${t.mascot}</span><span class="tname">${esc(t.name)}</span></div>
-      <span class="done-pill">완성 <b class="done-n">0</b>개</span>
       <span class="win-badge" title="누적 승수">🏆 <b class="win-n">${G.series.wins[t.idx]}</b>승</span>
-      <div class="money-pill"><span class="coin">원</span><span class="money-n">0원</span></div>
+      <div class="bread-pill"><span class="bp-ico">🍞</span><span>빵 <b class="done-n">0</b>개</span></div>
     </div>
     <div class="mid">
       <div class="order-card">
@@ -1283,6 +1396,7 @@ function panelHTML(t){
             <div class="oven-glow"></div>
             <div class="oven-bread"></div>
             <div class="smoke"><i>💨</i><i>💨</i><i>💨</i></div>
+            <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
           </div>
         </div>
         <div class="gauge" aria-hidden="true">
@@ -1296,10 +1410,16 @@ function panelHTML(t){
         </div>
       </div>
     </div>
-    <button class="hold-btn" type="button" data-kind="idle" aria-label="꾹 누르고 있기">
-      <span class="hb-ico">👆</span><span class="hb-txt">꾹 누르고 있기</span>
-    </button>
-    <div class="tray-bar"><span class="tray-lbl">🧺 쟁반</span><div class="tray-items"></div></div>
+    <div class="mitt-ctrl" role="button" tabindex="0" data-kind="idle" aria-label="오븐 장갑으로 손잡이 꾹 잡고 굽기">
+      <div class="mitt-rail">
+        <div class="bar"><span class="bar-shine"></span></div>
+        <div class="mitt left">${mittSVG(t.idx, 'L')}</div>
+        <div class="mitt right">${mittSVG(t.idx, 'R')}</div>
+        <div class="mitt-badge"><span class="hb-ico">🔥</span><span class="hb-txt">오븐에 굽기</span></div>
+      </div>
+      <div class="mitt-steam" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="tray-bar"><span class="tray-lbl">🧺 오늘 구운 빵</span><div class="tray-items"></div><span class="tray-total">빵 <b class="tray-n">0</b>개</span></div>
     <div class="team-banner" aria-live="polite"></div>
   `;
 }
@@ -1308,7 +1428,7 @@ function buildTeams(){
   const names = G.names.map((n, i) => (String(n || '').trim() || DEFAULT_NAMES[i]).slice(0, 10));
   G.teams = [0,1].map(i => ({
     idx: i, name: names[i], mascot: i === 0 ? MASCOT.butter : MASCOT.pudding,
-    money: 0, shownMoney: 0, done: 0, orderIdx: 0,
+    done: 0, orderIdx: 0,
     state: 'ready', p: 0, holdStart: 0, pointerId: null, inGold: false, goldChimed: false, tone: null,
     el: {}, timers: []
   }));
@@ -1322,12 +1442,12 @@ function bindTeam(t){
   const root = $('#panel' + t.idx);
   t.el = {
     root,
-    done: $('.done-n', root), donePill: $('.done-pill', root), win: $('.win-n', root), winBadge: $('.win-badge', root),
-    money: $('.money-n', root), moneyPill: $('.money-pill', root),
+    done: $('.done-n', root), donePill: $('.bread-pill', root), win: $('.win-n', root), winBadge: $('.win-badge', root),
+    trayN: $('.tray-n', root),
     orderArt: $('.order-art', root), orderName: $('.order-name', root),
     oven: $('.oven', root), bread: $('.oven-bread', root),
     gauge: $('.gauge', root), zone: $('.g-zone', root), fill: $('.g-fill', root), mark: $('.g-mark', root),
-    btn: $('.hold-btn', root), hbIco: $('.hb-ico', root), hbTxt: $('.hb-txt', root),
+    btn: $('.mitt-ctrl', root), hbIco: $('.hb-ico', root), hbTxt: $('.hb-txt', root),
     tray: $('.tray-items', root), banner: $('.team-banner', root)
   };
   t.el.btn.addEventListener('pointerdown', e => {
@@ -1339,11 +1459,11 @@ function bindTeam(t){
 }
 
 const HOLD_LABELS = {
-  idle: ['👆', '꾹 누르고 있기'],
-  hold: ['🔥', '구워지는 중…'],
-  gold: ['✨', '지금! 손 떼기! ✨'],
-  success: ['🎉', '노릇노릇 완성!'],
-  early: ['💧', '덜 구워졌어요!'],
+  idle: ['🔥', '오븐에 굽기'],
+  hold: ['🔥', '꾸욱… 굽는 중'],
+  gold: ['✨', '지금 꺼내기!'],
+  success: ['🎉', '빵 완성!'],
+  early: ['💧', '덜 구웠어요!'],
   burnt: ['💨', '앗, 탔어요!']
 };
 function setHoldLabel(t, kind){
@@ -1378,7 +1498,7 @@ function nextOrder(t){
   t.el.zone.style.height = ((o.zEnd - o.zStart) * 100).toFixed(2) + '%';
   t.el.oven.classList.remove('burnt', 'success', 'in-gold');
   t.el.gauge.classList.remove('in-gold');
-  t.el.btn.classList.remove('holding', 'in-gold');
+  t.el.btn.classList.remove('holding', 'in-gold', 'pulled');
   t.el.fill.style.transition = 'none';
   t.el.mark.style.transition = 'none';
   t.el.bread.style.transition = 'none';
@@ -1484,7 +1604,7 @@ function drainGauge(t, ms){
   t.p = 0; t.inGold = false; t.goldChimed = false;
   t.el.gauge.classList.remove('in-gold');
   t.el.oven.classList.remove('in-gold');
-  t.el.btn.classList.remove('in-gold');
+  t.el.btn.classList.remove('in-gold', 'pulled');
   const fm = t.el.fill, mk = t.el.mark;
   setTimeout(() => { try { fm.style.transition = ''; mk.style.transition = ''; } catch(e){} }, ms + 60);
 }
@@ -1499,7 +1619,7 @@ function resetTeamGauge(t){
   t.el.oven.style.setProperty('--glow', '0.28');
   t.el.oven.classList.remove('burnt', 'success', 'in-gold');
   t.el.gauge.classList.remove('in-gold');
-  t.el.btn.classList.remove('holding', 'in-gold');
+  t.el.btn.classList.remove('holding', 'in-gold', 'pulled');
   setHoldLabel(t, 'idle');
 }
 
@@ -1508,13 +1628,17 @@ function doSuccess(t, o){
   t.el.root.dataset.state = 'success';
   t.done += 1;
   t.el.done.textContent = t.done;
+  if (t.el.trayN) t.el.trayN.textContent = t.done;
   bumpClass(t.el.donePill, 'bump', 520);
-  addMoney(t, REWARD);
   sfxDing();
-  showBanner(t, '노릇노릇 성공! +1,000원', 'good');
-  popText(t, '+1,000원');
+  showBanner(t, '노릇노릇 성공! 빵 +1개', 'good');
+  popText(t, '빵 +1개');
   sparkle(t.el.oven);
+  t.el.oven.classList.remove('in-gold');
+  t.el.gauge.classList.remove('in-gold');
   t.el.oven.classList.add('success');
+  t.el.btn.classList.remove('holding', 'in-gold');
+  t.el.btn.classList.add('pulled');
   addTray(t, o.id);
   setHoldLabel(t, 'success');
   t.timers.push(setTimeout(() => {
@@ -1554,7 +1678,7 @@ function doBurnt(t, o){
   t.el.root.dataset.state = 'burnt';
   t.el.gauge.classList.remove('in-gold');
   t.el.oven.classList.remove('in-gold');
-  t.el.btn.classList.remove('in-gold');
+  t.el.btn.classList.remove('in-gold', 'pulled');
   t.el.oven.classList.add('burnt');
   t.el.bread.style.transition = 'none';
   t.el.bread.style.filter = breadFilter(Math.max(t.p, 0.999), o);
@@ -1608,18 +1732,6 @@ function sparkle(oven){
   wrap.innerHTML = '<i>✦</i><i>★</i><i>✦</i><i>♥</i><i>✦</i><i>★</i>';
   oven.querySelector('.oven-window').appendChild(wrap);
   setTimeout(() => wrap.remove(), 900);
-}
-function addMoney(t, amount){
-  t.money += amount;
-  bumpClass(t.el.moneyPill, 'bump', 520);
-  const from = t.shownMoney, to = t.money, start = performance.now();
-  (function step(now){
-    const k = Math.min(1, (now - start) / 380);
-    t.shownMoney = Math.round(from + (to - from) * k);
-    if (t.el && t.el.money) t.el.money.textContent = fmt(t.shownMoney) + '원';
-    if (k < 1 && G.running) requestAnimationFrame(step);
-    else if (t.el && t.el.money){ t.shownMoney = to; t.el.money.textContent = fmt(to) + '원'; }
-  })(start);
 }
 function addTray(t, id){
   const d = document.createElement('span');
@@ -1701,7 +1813,7 @@ function endGame(){
   for (const t of G.teams){
     stopHoldTone(t);
     t.pointerId = null;
-    if (t.el && t.el.btn){ t.el.btn.classList.remove('holding', 'in-gold'); }
+    if (t.el && t.el.btn){ t.el.btn.classList.remove('holding', 'in-gold', 'pulled'); }
     if (t.el && t.el.banner){ t.el.banner.classList.remove('show'); }
   }
   bgmStop();                                    // 결과 화면 진입 즉시 BGM 완전 정지
@@ -1709,9 +1821,10 @@ function endGame(){
   hideOverlay(pauseOverlay); hideOverlay(confirmOverlay);
   const A = G.teams[0], B = G.teams[1];
   let winner = -1;
-  if (A.money > B.money) winner = 0;
-  else if (B.money > A.money) winner = 1;
+  if (A.done > B.done) winner = 0;
+  else if (B.done > A.done) winner = 1;
   if (winner === 0) G.series.wins[0]++; else if (winner === 1) G.series.wins[1]++; else G.series.draws++;
+  G.series.breads[0] += A.done; G.series.breads[1] += B.done;
   G.lastWinner = winner;
   updateSeriesUI(true);
   sfxFanfare();
@@ -1731,8 +1844,8 @@ function buildResult(winner){
       <div class="rmedal">${winner < 0 ? '🤝' : (isWinner ? '🥇' : '🥈')}</div>
       <div class="remblem">${T.mascot}</div>
       <div class="rname">${esc(T.name)}</div>
-      <div class="rmoney">${fmt(T.money)}<span>원</span></div>
-      <div class="rcount">완성한 빵 <b>${T.done}</b>개</div>
+      <div class="rbreads"><b>${T.done}</b>개 완성</div>
+      <div class="rcount">🍞 오늘 구운 빵 <b>${T.done}</b>개 · 누적 빵 <b>${G.series.breads[i]}</b>개</div>
     </div>`;
   $('#resultCards').innerHTML = card(A, 0, winner === 0) + card(B, 1, winner === 1);
   makeConfetti();
@@ -1821,7 +1934,7 @@ function updateSeriesUI(bump){
   if (bump){ [hudWin0, hudWin1].forEach(el => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }); }
 }
 function resetSeries(click){
-  G.series.wins = [0, 0]; G.series.draws = 0;
+  G.series.wins = [0, 0]; G.series.breads = [0, 0]; G.series.draws = 0;
   updateSeriesUI(false);
   if ($('#resultOverlay').hidden === false) renderSeriesFinal();
   if (click) sfxClick();
@@ -1971,9 +2084,9 @@ window.__bakery = {
   get state(){
     return {
       running: G.running, paused: G.paused, remainMs: G.remainMs, diffKey: G.diffKey, diff: DIFFS[G.diffKey],
-      duration: G.duration, low: G.low, muted: G.muted, series: { wins: G.series.wins.slice(), draws: G.series.draws },
+      duration: G.duration, low: G.low, muted: G.muted, series: { wins: G.series.wins.slice(), breads: G.series.breads.slice(), draws: G.series.draws },
       bgmPaused: bgm.paused, bgmTime: +bgm.currentTime.toFixed(3),
-      teams: G.teams.map(t => ({ name: t.name, state: t.state, p: +t.p.toFixed(3), done: t.done, money: t.money,
+      teams: G.teams.map(t => ({ name: t.name, state: t.state, p: +t.p.toFixed(3), done: t.done,
         orderIdx: t.orderIdx, order: G.orderSeq[t.orderIdx] ? { ...G.orderSeq[t.orderIdx] } : null }))
     };
   },
