@@ -69,9 +69,9 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a;outline-offs
   gap: clamp(6px,1.1vh,13px);
   text-align:center; position:relative; margin:auto 0;
 }
+/* 화면이 작거나 글자가 커져도 설명 배지·카드가 찌그러져 잘리지 않게: 줄이지 말고 스크롤 */
+.start-inner > *{flex:0 0 auto;}
 .hero{position:relative; display:flex; align-items:flex-end; justify-content:center; width:100%;}
-.hero-chef{flex:none; height: clamp(122px, 23vh, 248px); margin-right: clamp(-38px, -2.8vw, -14px); position:relative; z-index:2; pointer-events:none;}
-.hero-chef img{height:100%; width:auto; display:block; filter: drop-shadow(0 6px 6px rgba(70,35,5,.32));}
 .shop{position:relative; flex:0 1 auto; min-width:0; padding-top:0;}
 .awning{
   height: clamp(18px,3vh,36px); border-radius: 22px 22px 0 0;
@@ -116,11 +116,11 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a;outline-offs
 .window-breads{display:flex; align-items:center; justify-content:center; gap: clamp(4px,.8vw,10px);}
 .shop-window svg{width: clamp(30px, 6vh, 62px); height:auto; display:block; filter: drop-shadow(0 2px 1px rgba(90,50,10,.25));}
 .hero-sub{
-  margin: 0; display:inline-flex; align-items:center; gap:4px;
+  margin: clamp(2px,.5vh,4px) 0 0; display:inline-flex; align-items:center; gap:4px;
   background: rgba(255,250,240,.94); border:2px solid #e6bd7e; border-radius:999px;
   padding: clamp(2px,.55vh,5px) clamp(12px,2vw,22px);
   font-family:var(--jua); font-size: clamp(12px,2vh,19px); color:#7a4a24;
-  box-shadow: 0 3px 10px rgba(60,30,5,.28); white-space:nowrap; max-width:96vw; overflow:hidden; text-overflow:ellipsis;
+  box-shadow: 0 3px 10px rgba(60,30,5,.28); white-space:normal; max-width:96vw; line-height:1.25; justify-content:center;
 }
 .hero-sub b{color:#e07a16; font-weight:400;}
 
@@ -695,7 +695,6 @@ body.low-mode .teams-grid{padding-top: clamp(46px, 13vh, 140px);}
 /* ============ RESPONSIVE (노트북·태블릿 가로) ============ */
 @media (max-height: 760px) and (min-width: 861px){
   .sign h1{font-size: clamp(22px,4.8vh,40px);}
-  .hero-chef{height: clamp(112px,21vh,180px);}
   .mitt-ctrl{height: clamp(56px,10.5vh,88px);}
 }
 
@@ -705,7 +704,6 @@ body.low-mode .teams-grid{padding-top: clamp(46px, 13vh, 140px);}
   #app::after{position:fixed;}
   .start-screen{align-items:flex-start; justify-content:center; padding: max(44px, env(safe-area-inset-top)) 10px max(16px, env(safe-area-inset-bottom)); overflow-y:auto; -webkit-overflow-scrolling:touch; touch-action:pan-y; overscroll-behavior:contain;}
   .start-inner{margin:auto 0; gap:8px; width:100%; max-width:520px;}
-  .hero-chef{height: clamp(92px, 17vh, 130px); margin-right:-22px;}
   .awning{height:16px; border-radius:14px 14px 0 0; background-size: auto; background: repeating-linear-gradient(90deg, #ff8fab 0 22px, #fff6ec 22px 44px);}
   .awning::after{height:8px; background-size:44px 100%; background-image: radial-gradient(circle at 11px -4px, #ff8fab 10px, transparent 11px);}
   .sign{margin-top:10px; border-width:3px; border-radius:14px; padding: 3px 14px 6px;}
@@ -847,9 +845,6 @@ body.low-mode .teams-grid{padding-top: clamp(46px, 13vh, 140px);}
 
     <div class="start-inner">
       <header class="hero">
-        <div class="hero-chef">
-          <img src="assets/chef-lucy-bakery.webp" alt="양갈래 땋은 머리에 초록색 납작한 카페 점원 모자를 쓰고, 가슴부터 쭉 내려오는 초록색 앞치마에 전루시 이름표를 달고 빵 쟁반을 든 꼬마 요리사 전루시">
-        </div>
         <div class="shop">
           <div class="awning"></div>
           <div class="sign">
