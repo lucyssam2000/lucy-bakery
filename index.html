@@ -1116,6 +1116,16 @@ const fmt = n => Number(n).toLocaleString('ko-KR');
   window.addEventListener('scroll', () => { if (window.scrollX || window.scrollY) window.scrollTo(0, 0); }, { passive: true });
   window.addEventListener('resize', () => { if (isInGame() && (window.scrollX || window.scrollY)) window.scrollTo(0, 0); }, { passive: true });
   window.addEventListener('orientationchange', () => { if (window.scrollX || window.scrollY) window.scrollTo(0, 0); }, { passive: true });
+  // 휴대폰 OS의 가장자리 뒤로가기 제스처처럼 touch 이벤트를 무시하고 브라우저 히스토리를 되돌리는 경우까지 막는다:
+  // 인게임 동안 같은 주소의 히스토리 가드 한 겹을 쌓아 두고, 게임 중 뒤로가기가 들어오면 즉시 다시 쌓는다.
+  const GUARD_KEY = '__lucyBakeryGameGuard';
+  const isLocked = () => document.documentElement.classList.contains('in-game') || document.body.classList.contains('in-game');
+  const rearmHistoryGuard = () => {
+    try {
+      if (isLocked() && !(history.state && history.state[GUARD_KEY])) history.pushState({ [GUARD_KEY]: true }, '');
+    } catch(err){}
+  };
+  window.addEventListener('popstate', rearmHistoryGuard);
   // 게임 진행 중 실수로 새로고침·뒤로가기·탭 닫기로 화면이 날아가지 않도록 브라우저에 한 번 확인을 띄운다
   window.addEventListener('beforeunload', e => {
     try {
@@ -2153,6 +2163,10 @@ function setInGameLock(on){
   if (!on){
     document.documentElement.classList.remove('modal-open');
     document.body.classList.remove('modal-open');
+  }
+  if (on){
+    // 안드로이드·iOS 뒤로가기 제스처로도 게임 화면을 빠져나가지 못하도록 같은 주소의 히스토리 가드를 한 겹 쌓는다
+    try { if (!(history.state && history.state.__lucyBakeryGameGuard)) history.pushState({ __lucyBakeryGameGuard: true }, ''); } catch(e){}
   }
   try { window.scrollTo(0, 0); } catch(e){}
 }
