@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffedd0">
 <title>꼬마 요리사 따끈따끈 베이커리</title>
@@ -23,8 +23,31 @@ html, body, *{
   -webkit-user-drag:none;
 }
 img, a{-webkit-user-drag:none;}
-html,body{margin:0;padding:0;width:100%;height:100%;position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;overscroll-behavior-x:none;overscroll-behavior-y:none;touch-action:none;}
+html,body{margin:0;padding:0;width:100%;height:100%;height:100dvh;position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;overscroll-behavior-x:none;overscroll-behavior-y:none;touch-action:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 body{font-family:var(--pre);color:var(--ink);background:#7a4a22;overflow:hidden;-webkit-font-smoothing:antialiased;user-select:none;}
+/* ===== 인게임 화면 완전 고정 (게임 화면 활성 시 html·body를 100dvh에 못 박는다) ===== */
+html.in-game, body.in-game{
+  position:fixed !important; inset:0 !important;
+  width:100% !important; height:100dvh !important;
+  max-width:100vw !important; max-height:100dvh !important;
+  margin:0 !important; padding:0 !important;
+  overflow:hidden !important;
+  overscroll-behavior:none !important;
+  overscroll-behavior-x:none !important;
+  overscroll-behavior-y:none !important;
+  touch-action:none !important;
+  user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+  -webkit-user-drag:none;
+  -webkit-text-size-adjust:100%; text-size-adjust:100%;
+}
+body.in-game #app{
+  position:fixed !important; inset:0 !important;
+  width:100% !important; height:100dvh !important;
+  overflow:hidden !important; overscroll-behavior:none !important; touch-action:none !important;
+}
+body.in-game .game-screen{position:absolute; inset:0; height:100%; overflow:hidden; touch-action:none !important; overscroll-behavior:none !important;}
+/* 결과·일시정지 모달은 내용이 길 때만 모달 안에서 세로 스크롤 허용 (페이지 자체는 계속 고정) */
+body.in-game.modal-open .overlay{touch-action:pan-y; overscroll-behavior:contain;}
 .name-field input, .pause-card input{-webkit-user-select:text;-moz-user-select:text;user-select:text;touch-action:manipulation;-webkit-touch-callout:default;}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;padding:0;}
 button:focus-visible, input:focus-visible{outline:3px solid #ffe08a;outline-offset:2px;}
@@ -1011,27 +1034,99 @@ const fmt = n => Number(n).toLocaleString('ko-KR');
    (게임의 꾹 누르기·양팀 동시 터치는 그대로 동작)
    ============================================================ */
 (() => {
+  const EDGE_GUARD = 36; // 화면 좌우 가장자리 스와이프(뒤로/앞으로 가기) 차단 폭
+  const htmlEl = document.documentElement;
+  const bodyEl = document.body;
   const isEditable = el => {
     if (!el || !el.tagName) return false;
     return el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable;
   };
+  // 버튼·링크 등 클릭 조작 요소는 가장자리에서도 touchstart 기본 동작을 막지 않는다(탭 → click이 100% 동작하도록)
+  // 단, 오븐 장갑(.mitt-ctrl)은 pointerdown/up으로 조작하므로 preventDefault가 걸려도 그대로 동작한다 → 가장자리 보호 유지
+  const isTapControl = el => {
+    if (!el || !el.closest) return false;
+    if (el.closest('.mitt-ctrl')) return false;
+    return !!el.closest('button, a, input, textarea, select, [role="button"], [contenteditable="true"]');
+  };
+  const isInGame = () => htmlEl.classList.contains('in-game') || bodyEl.classList.contains('in-game');
+  const OVERLAY_SEL = '#pauseOverlay, #confirmOverlay, #resultOverlay';
+  const overlayOf = el => (el && el.closest ? el.closest(OVERLAY_SEL) : null);
+  // 인게임 중이라도 스크롤이 실제로 필요한 모달(결과·일시정지·처음으로 확인) 안에서만 세로 스크롤을 허용한다
+  const scrollableModalHost = el => {
+    const ov = overlayOf(el);
+    if (!ov || ov.hidden) return null;
+    let n = el;
+    while (n && n.nodeType === 1){
+      const cs = getComputedStyle(n);
+      const oy = cs.overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && n.scrollHeight > n.clientHeight + 1) return n;
+      if (n === ov) break;
+      n = n.parentElement;
+    }
+    return null;
+  };
   const block = e => { e.preventDefault(); e.stopPropagation(); return false; };
+  // 우클릭·길게 누르기 컨텍스트 메뉴, 이미지 끌기, 텍스트 선택, 보조 클릭
   window.addEventListener('contextmenu', block, { capture: true, passive: false });
   document.addEventListener('contextmenu', block, { capture: true, passive: false });
   window.addEventListener('dragstart', block, { capture: true, passive: false });
   document.addEventListener('dragstart', block, { capture: true, passive: false });
   document.addEventListener('selectstart', e => { if (isEditable(e.target)) return; e.preventDefault(); return false; }, { capture: true, passive: false });
   document.addEventListener('auxclick', e => { e.preventDefault(); }, { capture: true, passive: false });
+  document.addEventListener('drop', block, { capture: true, passive: false });
+  // Safari·구형 브라우저 핀치 줌 제스처
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(type => {
     window.addEventListener(type, block, { capture: true, passive: false });
     document.addEventListener(type, block, { capture: true, passive: false });
   });
-  // 두 손가락 이상(핀치줌)만 막고, 한 손가락은 양팀 동시 터치를 위해 그대로 둔다
-  document.addEventListener('touchstart', e => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { capture: true, passive: false });
-  document.addEventListener('touchmove', e => { if (isEditable(e.target)) return; if (e.cancelable) e.preventDefault(); }, { capture: true, passive: false });
+  // 터치 시작:
+  // 1) 두 손가락 이상 = 핀치줌 → 기본 동작 차단. 두 손가락이 각각 다른 팀 장갑을 누르는 건 pointerdown이 먼저 떠서 그대로 동작한다.
+  // 2) 인게임 중 화면 좌우 가장자리 36px 이내 = 브라우저 뒤로/앞으로 스와이프·화면 당김 → 차단 (모달·입력칸 제외)
+  document.addEventListener('touchstart', e => {
+    const ts = e.touches || [];
+    const ed = isEditable(e.target);
+    const modal = overlayOf(e.target);
+    if (ts.length > 1){ if (e.cancelable) e.preventDefault(); return; }
+    if (!isInGame() || ed || isTapControl(e.target) || (modal && !modal.hidden)) return;
+    let edge = false;
+    for (const t of ts){ if (t.clientX <= EDGE_GUARD || t.clientX >= window.innerWidth - EDGE_GUARD){ edge = true; break; } }
+    if (edge && e.cancelable) e.preventDefault();
+  }, { capture: true, passive: false });
+  // 터치 이동: 인게임 중에는 스크롤·당겨서 새로고침·좌우 스와이프·바운스 전부 차단 (내용이 넘치는 모달 내부만 예외)
+  document.addEventListener('touchmove', e => {
+    if (isEditable(e.target)) return;
+    if (e.touches && e.touches.length > 1){ if (e.cancelable) e.preventDefault(); return; }
+    if (isInGame()){
+      if (scrollableModalHost(e.target)) return;
+      if (e.cancelable) e.preventDefault();
+      return;
+    }
+    // 시작 화면에서는 내용이 넘칠 때 세로 스크롤을 허용 (당겨서 새로고침·가로 스와이프는 CSS로 차단)
+    if (e.target && e.target.closest && e.target.closest('.start-screen')) return;
+    if (e.cancelable) e.preventDefault();
+  }, { capture: true, passive: false });
+  // 더블탭 확대 차단
   document.addEventListener('dblclick', block, { capture: true, passive: false });
-  window.addEventListener('wheel', e => { if (e.ctrlKey || e.metaKey) e.preventDefault(); }, { capture: true, passive: false });
+  // 트랙패드·마우스 휠 확대(Ctrl+휠)와 인게임 휠 스크롤 차단
+  window.addEventListener('wheel', e => {
+    if (e.ctrlKey || e.metaKey){ e.preventDefault(); return; }
+    if (isInGame() && !scrollableModalHost(e.target)) e.preventDefault();
+  }, { capture: true, passive: false });
+  // 혹시라도 문서가 밀리면 제자리로 되돌림
   window.addEventListener('scroll', () => { if (window.scrollX || window.scrollY) window.scrollTo(0, 0); }, { passive: true });
+  window.addEventListener('resize', () => { if (isInGame() && (window.scrollX || window.scrollY)) window.scrollTo(0, 0); }, { passive: true });
+  window.addEventListener('orientationchange', () => { if (window.scrollX || window.scrollY) window.scrollTo(0, 0); }, { passive: true });
+  // 게임 진행 중 실수로 새로고침·뒤로가기·탭 닫기로 화면이 날아가지 않도록 브라우저에 한 번 확인을 띄운다
+  window.addEventListener('beforeunload', e => {
+    try {
+      const st = window.__bakery && window.__bakery.state;
+      if (st && st.running && document.body.classList.contains('in-game')){
+        e.preventDefault();
+        e.returnValue = '';
+        return '';
+      }
+    } catch(err){}
+  });
   document.oncontextmenu = () => false;
 })();
 
@@ -2045,15 +2140,31 @@ function setMuted(m, save){
   }
 }
 
-function showOverlay(el){ el.hidden = false; }
-function hideOverlay(el){ el.hidden = true; }
+function syncModalClass(){
+  const open = [pauseOverlay, confirmOverlay, resultOverlay].some(el => el && !el.hidden);
+  document.documentElement.classList.toggle('modal-open', open);
+  document.body.classList.toggle('modal-open', open);
+}
+function showOverlay(el){ el.hidden = false; syncModalClass(); }
+function hideOverlay(el){ el.hidden = true; syncModalClass(); }
+function setInGameLock(on){
+  document.documentElement.classList.toggle('in-game', !!on);
+  document.body.classList.toggle('in-game', !!on);
+  if (!on){
+    document.documentElement.classList.remove('modal-open');
+    document.body.classList.remove('modal-open');
+  }
+  try { window.scrollTo(0, 0); } catch(e){}
+}
 function showScreen(name){
   if (name === 'start'){
     startScreen.hidden = false; gameScreen.hidden = true;
     app.classList.add('start-mode');
+    setInGameLock(false);
   } else {
     startScreen.hidden = true; gameScreen.hidden = false;
     app.classList.remove('start-mode');
+    setInGameLock(true);
   }
 }
 
