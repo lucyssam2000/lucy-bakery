@@ -245,6 +245,7 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a;outline-offs
 .sound-toggle .ico-off{display:none;}
 .sound-toggle.off .ico-on{display:none;}
 .sound-toggle.off .ico-off{display:block;}
+#modeSeg button{white-space:nowrap; font-size:clamp(11px, min(1.6dvh, 3.05vw), 16px); letter-spacing:-.02em; padding-left:2px; padding-right:2px}
 
 /* ============ 게임 화면 ============ */
 .game-screen{
@@ -912,15 +913,50 @@ body.solo-mode #winnerTitle{white-space:normal; overflow:visible; text-overflow:
   body.solo-mode #winnerTitle{font-size:clamp(18px,5vw,24px); max-width:none;}
   .solo-record{font-size:12.5px; padding:3px 10px; gap:4px;}
 }
+
+/* ============================================================
+   저작권 3종 — ① 연보라 워터마크 · ② 사용 약속 모달 · ③ 하단 안내
+   ============================================================ */
+#copyrightWatermark{position:fixed;inset:-20%;z-index:15;pointer-events:none;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:64px;transform:rotate(-24deg);-webkit-user-select:none;user-select:none}
+#copyrightWatermark span{font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:800;font-size:18px;letter-spacing:.09em;color:rgba(150,118,208,.055);white-space:nowrap;line-height:1}
+.promise-modal{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 50% 35%,rgba(190,170,255,.42),rgba(58,38,92,.74));-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .25s ease}
+.promise-modal[hidden]{display:none}
+.promise-modal.show{opacity:1}
+.promise-card{width:min(100%,372px);padding:16px 16px 14px;border-radius:28px;text-align:center;background:linear-gradient(180deg,#fffdf9 0%,#f1eaff 100%);border:3.5px solid #b9a6ef;box-shadow:0 10px 0 rgba(110,84,190,.28),0 22px 46px rgba(40,26,80,.5);display:flex;flex-direction:column;align-items:center;gap:8px;transform:translateY(14px) scale(.94);transition:transform .32s cubic-bezier(.25,1.4,.45,1)}
+.promise-modal.show .promise-card{transform:translateY(0) scale(1)}
+.promise-heart{font-size:42px;line-height:1;filter:drop-shadow(0 2px 3px rgba(90,60,160,.3))}
+.promise-title{margin:0;font-weight:800;font-size:27px;line-height:1.1;color:#5b3fa8;letter-spacing:-.01em}
+.promise-pill{display:flex;align-items:center;justify-content:center;width:100%;font-weight:700;font-size:15px;line-height:1.32;padding:8px 8px;border-radius:18px;white-space:nowrap;letter-spacing:-.02em}
+.promise-pill.free{background:#e4f7ea;color:#1f7a4c;border:1.6px solid #a9dfc0}
+.promise-pill.ban{background:#ffe4e8;color:#b3264a;border:1.6px solid #f6b3bc}
+.promise-btn{width:100%;margin-top:2px;font-weight:800;font-size:19px;line-height:1.1;padding:13px 10px 12px;border-radius:999px;color:#fff;background:linear-gradient(180deg,#a892f5 0%,#7c62e0 100%);border:2px solid #5f48bf;box-shadow:0 4px 0 #4a35a0;white-space:nowrap;cursor:pointer;transition:transform .07s,box-shadow .07s}
+.promise-btn:active{transform:translateY(2px);box-shadow:0 0 0 rgba(0,0,0,0)}
+.promise-note{font-weight:700;font-size:12px;color:#6b5a8a;line-height:1.25;white-space:nowrap}
+.promise-copy{font-weight:600;font-size:10px;color:#9a8cb8;line-height:1.2;white-space:nowrap}
+.copy-line{position:fixed;left:50%;bottom:calc(clamp(3px,.6dvh,8px) + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:12;text-align:center;pointer-events:none;width:max-content;max-width:100vw;padding:2px 10px;border-radius:12px;background:rgba(255,250,238,.68);color:rgba(84,52,28,.9);text-shadow:0 1px 0 rgba(255,252,240,.9);font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:700;font-size:clamp(7.5px,min(2.02vw,1.22dvh),10px);letter-spacing:-.01em;line-height:1.3;display:flex;flex-direction:column;align-items:center;gap:1px}
+.copy-line span{white-space:nowrap}
 </style>
 </head>
 <body>
+<div id="copyrightWatermark" aria-hidden="true"></div>
+<div id="promiseModal" class="promise-modal" role="dialog" aria-modal="true" aria-labelledby="promiseTitle" hidden>
+  <div class="promise-card">
+    <div class="promise-heart" aria-hidden="true">💜</div>
+    <h2 class="promise-title" id="promiseTitle">사용 약속</h2>
+    <div class="promise-pill free">학교 · 유치원 · 가정에서는<br>마음껏 무료로 놀 수 있어요</div>
+    <div class="promise-pill ban">유료 강의 · 학원 사용과<br>재배포는 하지 않기로 약속해요</div>
+    <button id="promiseOk" class="promise-btn" type="button">약속하고 들어가기</button>
+    <div class="promise-note">유료 강의·기관 사용은 인스타 DM 문의</div>
+    <div class="promise-copy">© <span class="js-year">2027</span> 루시쌤 (@lucy_ssam_2000)</div>
+  </div>
+</div>
+
 <div id="app" class="start-mode">
 
   <!-- ================= 시작 화면 ================= -->
   <section id="startScreen" class="screen start-screen">
     <div class="start-top">
-      <button id="startSoundBtn" class="top-btn sound-toggle" type="button" aria-label="소리 켜기 끄기">
+      <button id="startSoundBtn" class="top-btn sound-toggle off" type="button" aria-label="소리 켜기 끄기" aria-pressed="false">
         <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <span class="snd-label">소리</span>
@@ -948,6 +984,13 @@ body.solo-mode #winnerTitle{white-space:normal; overflow:visible; text-overflow:
       </div>
 
       <div class="menu-card">
+        <div class="menu-row mode-row">
+          <span class="menu-label">모드</span>
+          <div class="seg mode" id="modeSeg" data-group="mode">
+            <button type="button" data-mode="solo" data-val="solo" class="on">👤 1인 플레이 모드</button>
+            <button type="button" data-mode="duel" data-val="duel">👥 2인 플레이 모드</button>
+          </div>
+        </div>
         <div class="menu-row">
           <span class="menu-label">난이도</span>
           <div class="seg" data-group="diff">
@@ -959,7 +1002,7 @@ body.solo-mode #winnerTitle{white-space:normal; overflow:visible; text-overflow:
         <div class="menu-row">
           <span class="menu-label">시간</span>
           <div class="seg" data-group="time">
-            <button type="button" data-val="30" class="on">30초</button>
+            <button type="button" data-val="20" class="on">20초</button>
             <button type="button" data-val="60">1분</button>
             <button type="button" data-val="120">2분</button>
           </div>
@@ -990,8 +1033,12 @@ body.solo-mode #winnerTitle{white-space:normal; overflow:visible; text-overflow:
       </div>
 
       <button id="startBtn" class="start-btn" type="button"><span class="sb-ico">🔥</span> 오븐에 굽기 시작!</button>
-      <button id="soloBtn" class="solo-btn" type="button" aria-label="1인 모드 플레이">👤 1인 모드 플레이</button>
     </div>
+  <!-- 저작권 3종 ③ 하단 안내 -->
+  <div class="copy-line">
+    <span>© <span class="js-year">2027</span> 루시쌤 (@lucy_ssam_2000) · 학교·유치원·가정에서 무료로 마음껏 놀아요</span>
+    <span>유료 강의·기관 사용은 인스타 DM 문의</span>
+  </div>
   </section>
 
   <!-- ================= 게임 화면 ================= -->
@@ -1001,7 +1048,7 @@ body.solo-mode #winnerTitle{white-space:normal; overflow:visible; text-overflow:
     </div>
     <div class="game-top">
       <div class="top-left">
-        <span class="chef-chip"><img src="assets/chef-lucy-head.webp" alt="꼬마 요리사 전루시"></span>
+        <span class="chef-chip"><img src="assets/chef-lucy-head.webp" alt="꼬마 요리사"></span>
         <span class="top-logo">🍰 따끈따끈 베이커리</span>
       </div>
       <div class="timer-wrap">
@@ -1010,7 +1057,7 @@ body.solo-mode #winnerTitle{white-space:normal; overflow:visible; text-overflow:
       <div class="top-actions">
         <button id="lowBtn" class="top-btn" type="button" title="화면 높이 낮추기 (키 작은 친구용)" aria-label="화면 높이 낮추기" aria-pressed="false"><span class="lt-ico">📏</span><span class="lbl">낮춤</span></button>
         <button id="pauseBtn" class="top-btn pause" type="button" aria-label="일시정지">⏸</button>
-        <button id="soundBtn" class="top-btn sound-toggle" type="button" aria-label="소리 켜기 끄기">
+        <button id="soundBtn" class="top-btn sound-toggle off" type="button" aria-label="소리 켜기 끄기" aria-pressed="false">
           <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           <span class="lbl">소리</span>
@@ -1031,7 +1078,7 @@ body.solo-mode #winnerTitle{white-space:normal; overflow:visible; text-overflow:
   <!-- ================= 일시정지 ================= -->
   <div id="pauseOverlay" class="overlay" hidden>
     <div class="pause-card">
-      <div class="pc-chef"><img src="assets/chef-lucy-head.webp" alt="꼬마 요리사 전루시"></div>
+      <div class="pc-chef"><img src="assets/chef-lucy-head.webp" alt="꼬마 요리사"></div>
       <h3>잠깐 쉬는 시간 🍞</h3>
       <p>오븐이 잠깐 꺼졌어요. 준비되면 계속해요!</p>
       <div class="pause-actions">
@@ -1059,7 +1106,7 @@ body.solo-mode #winnerTitle{white-space:normal; overflow:visible; text-overflow:
     <div class="confetti" id="confetti" aria-hidden="true"></div>
     <div class="result-card">
       <div class="result-top">
-        <div class="result-chef"><img src="assets/chef-lucy-bakery.webp" alt="꼬마 요리사 전루시"></div>
+        <div class="result-chef"><img src="assets/chef-lucy-bakery.webp" alt="꼬마 요리사"></div>
         <div class="result-headline">
           <p class="result-kicker">🍞 오늘 구운 빵 · 따끈따끈 베이커리</p>
           <h2 id="winnerTitle">버터네 빵집 승리!</h2>
@@ -1344,8 +1391,8 @@ const DIFFS = {
 };
 
 const G = {
-  running:false, paused:false, muted:false, low:false,
-  diffKey:'easy', duration:30, diff:DIFFS.easy,
+  running:false, paused:false, muted:true, low:false,   /* 🔇 소리 기본 OFF — 직접 소리 버튼을 눌러야 켜짐 */
+  diffKey:'easy', duration:20, diff:DIFFS.easy,
   names:[...DEFAULT_NAMES],
   remainMs:0, endAt:0, pauseRemain:0, raf:0,
   hurryShown:false, lastTickSec:null,
@@ -1353,24 +1400,18 @@ const G = {
   series:{ wins:[0,0], breads:[0,0], draws:0 }
 };
 
-try { G.muted = localStorage.getItem(LS.muted) === '1'; } catch(e){}
+G.muted = true;   /* 소리 기본 OFF — 저장값으로 자동 켜지 않음 */
 try {
   const n = JSON.parse(localStorage.getItem(LS.names) || 'null');
   if (Array.isArray(n) && n.length === 2) G.names = n.map(x => String(x).slice(0, 10));
 } catch(e){}
-try {
-  const d = localStorage.getItem(LS.diff);
-  if (d && DIFFS[d]) G.diffKey = d;
-} catch(e){}
-try {
-  const t = Number(localStorage.getItem(LS.time));
-  if ([30,60,120].includes(t)) G.duration = t;
-} catch(e){}
-try { G.low = localStorage.getItem(LS.low) === '1'; } catch(e){}
+/* 시작 화면 기본값(하 · 20초 · 기본 화면)은 저장값으로 덮지 않는다 — 페이지를 열 때마다 왼쪽 첫 버튼으로 시작 */
+G.diffKey = 'easy'; G.duration = 20; G.low = false;
 G.diff = DIFFS[G.diffKey];
 
-/* 👤 1인 모드 (기본은 2인 대결) + localStorage 최고 기록 */
+/* 👤 1인 플레이 모드 (시작 화면 모드 선택) + localStorage 최고 기록 */
 let solo = false;
+let modeSel = 'solo';   /* 시작 화면에서 고른 플레이 모드 — 기본은 왼쪽 첫 버튼(1인 플레이 모드) */
 const STORE_SOLO_BEST = 'bakery-solo-best-v1';
 const soloBest = { done: 0 };
 let soloNewRecord = false;
@@ -2256,6 +2297,7 @@ function updateHUDNames(){
   startName0.textContent = n0; startName1.textContent = n1;
 }
 function updateSeg(){
+  $$('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.mode === modeSel));
   $$('.seg[data-group="diff"] button').forEach(b => b.classList.toggle('on', b.dataset.val === G.diffKey));
   $$('.seg[data-group="time"] button').forEach(b => b.classList.toggle('on', Number(b.dataset.val) === G.duration));
   $$('.seg[data-group="height"] button').forEach(b => b.classList.toggle('on', (b.dataset.val === 'low') === G.low));
@@ -2334,7 +2376,8 @@ function bindEvents(){
     const b = e.target.closest('button'); if (!b) return;
     const grp = seg.dataset.group;
     sfxClick();
-    if (grp === 'diff'){ G.diffKey = b.dataset.val; G.diff = DIFFS[G.diffKey]; try { localStorage.setItem(LS.diff, G.diffKey); } catch(err){} updateSeg(); }
+    if (grp === 'mode'){ modeSel = b.dataset.mode === 'solo' ? 'solo' : 'duel'; updateSeg(); }
+    else if (grp === 'diff'){ G.diffKey = b.dataset.val; G.diff = DIFFS[G.diffKey]; try { localStorage.setItem(LS.diff, G.diffKey); } catch(err){} updateSeg(); }
     else if (grp === 'time'){ G.duration = Number(b.dataset.val); try { localStorage.setItem(LS.time, String(G.duration)); } catch(err){} updateSeg(); }
     else if (grp === 'height'){ setLow(b.dataset.val === 'low', true); }
   }));
@@ -2348,8 +2391,7 @@ function bindEvents(){
     });
   });
   $('#startResetBtn').addEventListener('click', () => resetSeries(true));
-  $('#startBtn').addEventListener('click', () => { sfxClick(); startGame('duel'); });
-  $('#soloBtn').addEventListener('click', () => { sfxClick(); startGame('solo'); });
+  $('#startBtn').addEventListener('click', () => { sfxClick(); startGame(modeSel); });
 
   // 게임 HUD
   $('#pauseBtn').addEventListener('click', () => {
@@ -2392,8 +2434,19 @@ function bindEvents(){
     for (const t of G.teams) if (t && t.pointerId === e.pointerId) cancelHold(t);
   }, true);
 
+  /* 🔇 앱을 나가거나 숨기거나 닫을 때: BGM·째깍·효과음·말소리 전부 즉시 정지 */
+  function hardSilence(){
+    bgmPause();
+    if (G.teams) for (const t of G.teams){ try { stopHoldTone(t); } catch(e){} }
+    if ('speechSynthesis' in window){ try { speechSynthesis.cancel(); } catch(e){} }
+    try { if (AC && AC.state === 'running') AC.suspend(); } catch(e){}
+  }
+  window.addEventListener('pagehide', hardSilence);
+  window.addEventListener('beforeunload', hardSilence);
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && G.running && !G.paused) pauseGame();
+    if (!document.hidden) return;
+    if (G.running && !G.paused) pauseGame();
+    hardSilence();
   });
 }
 
@@ -2437,6 +2490,40 @@ window.__bakery = {
 };
 
 init();
+})();
+</script>
+<script>
+/* 저작권 3종 — ① 연보라 워터마크 · ② 첫 방문 1회 「사용 약속」 확인 모달 · ③ 하단 안내 */
+(() => {
+  'use strict';
+  const YEAR = 2027, KEY = 'bakery-promise-v1', MARK = '@lucy_ssam_2000';
+  const wm = document.getElementById('copyrightWatermark');
+  if (wm && !wm.childElementCount) {
+    const row = Array(4).fill(MARK).join('      ');
+    let html = '';
+    for (let i = 0; i < 9; i++) html += '<span>' + row + '</span>';
+    wm.innerHTML = html;
+  }
+  document.querySelectorAll('.js-year').forEach(el => { el.textContent = String(YEAR); });
+  const el = document.getElementById('promiseModal');
+  if (!el) return;
+  let stored = null;
+  try { stored = localStorage.getItem(KEY); } catch (e) {}
+  if (stored === '1') { el.hidden = true; return; }
+  el.hidden = false;
+  requestAnimationFrame(() => el.classList.add('show'));
+  const btn = document.getElementById('promiseOk');
+  let closed = false;
+  const close = () => {
+    if (el.hidden || closed) return;
+    closed = true;
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    el.classList.remove('show');
+    setTimeout(() => { el.hidden = true; }, 280);
+  };
+  btn.addEventListener('click', close);
+  btn.addEventListener('pointerdown', e => { e.preventDefault(); close(); });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') close(); });
 })();
 </script>
 </body>
